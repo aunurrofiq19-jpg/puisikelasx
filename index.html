@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif Puisi X - SMAN 5 Surabaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-serif-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar for content areas */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 overflow-x-hidden">
+
+<div class="w-full max-w-[1400px] aspect-[16/9] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col relative">
+    
+    <!-- Header / Navigasi Atas -->
+    <header class="h-16 border-b border-slate-800 px-6 flex items-center justify-between bg-slate-900/80 backdrop-blur z-10 shrink-0">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-center justify-center text-amber-500">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h1 class="font-serif-playfair text-lg md:text-xl font-bold tracking-wide text-amber-100">PUISI: Untaian Makna Kehidupan</h1>
+                <p class="text-[10px] md:text-xs text-slate-400">Fase E Kelas X • Bahasa Indonesia</p>
+            </div>
+        </div>
+        
+        <div class="hidden md:flex flex-col items-end text-right">
+            <span class="text-xs font-semibold text-slate-300">Aunur Rofiq, S.S.</span>
+            <span class="text-[10px] text-amber-500">SMAN 5 Surabaya</span>
+        </div>
+    </header>
+
+    <!-- Konten Utama (Membagi Kiri dan Kanan 50:50) -->
+    <main class="flex-1 flex overflow-hidden min-h-0">
+        
+        <!-- ================= BELAHAN KIRI: FITUR INTERAKTIF ================= -->
+        <section class="w-1/2 border-r border-slate-800 flex flex-col bg-slate-900/50">
+            
+            <!-- Tab Menu -->
+            <div class="flex border-b border-slate-800 bg-slate-950/40 p-1 shrink-0">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-3 px-2 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs font-medium rounded-lg transition-all duration-300 text-amber-500 bg-slate-800/50 border border-slate-700/50">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Tujuan</span>
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-3 px-2 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs font-medium rounded-lg transition-all duration-300 text-slate-400 hover:text-slate-200">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Materi Inti</span>
+                </button>
+                <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-3 px-2 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs font-medium rounded-lg transition-all duration-300 text-slate-400 hover:text-slate-200">
+                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Evaluasi</span>
+                </button>
+            </div>
+
+            <!-- Area Isi Tab (Bisa Di-scroll) -->
+            <div class="flex-1 overflow-y-auto p-6 relative">
+                
+                <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                <div id="content-tujuan" class="space-y-6 transition-all duration-300">
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full">Fase E Kelas X</span>
+                        <h2 class="font-serif-playfair text-2xl font-bold text-slate-100">Tujuan Pembelajaran</h2>
+                        <p class="text-sm text-slate-400">Setelah mengikuti modul pembelajaran interaktif puisi ini, peserta didik diharapkan mampu:</p>
+                    </div>
+
+                    <div class="grid gap-3">
+                        <div class="p-4 bg-slate-800/30 border border-slate-800 rounded-xl flex items-start gap-3">
+                            <div class="w-7 h-7 bg-indigo-500/10 border border-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400 shrink-0 mt-0.5">1</div>
+                            <p class="text-sm text-slate-300"><span class="font-semibold text-slate-100">Mengidentifikasi & Menganalisis</span> struktur batin (tema, rasa, nada, amanat) dan struktur fisik (diksi, imaji, majas, rima) puisi.</p>
+                        </div>
+                        <div class="p-4 bg-slate-800/30 border border-slate-800 rounded-xl flex items-start gap-3">
+                            <div class="w-7 h-7 bg-amber-500/10 border border-amber-500/20 rounded-lg flex items-center justify-center text-amber-400 shrink-0 mt-0.5">2</div>
+                            <p class="text-sm text-slate-300"><span class="font-semibold text-slate-100">Menangkap Makna Hermeneutik</span> nilai toleransi dan keberagamaan melalui ragam puisi nusantara.</p>
+                        </div>
+                        <div class="p-4 bg-slate-800/30 border border-slate-800 rounded-xl flex items-start gap-3">
+                            <div class="w-7 h-7 bg-emerald-500/10 border border-emerald-500/20 rounded-lg flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">3</div>
+                            <p class="text-sm text-slate-300"><span class="font-semibold text-slate-100">Menulis & Mendemonstrasikan</span> pembacaan puisi orisinal dengan memperhatikan intonasi, pelafalan, mimik, dan gestur yang ekspresif.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-gradient-to-r from-amber-500/10 to-indigo-500/10 border border-amber-500/20 rounded-xl">
+                        <div class="flex gap-3">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-200">Petunjuk Pembelajaran</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">Gunakan panel navigasi kiri untuk membaca materi dan mengerjakan soal latihan. Serta amatilah visualisasi toleransi umat beragama di panel 3D sebelah kanan untuk memperdalam inspirasi penulisan puisi Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: URAIAN MATERI -->
+                <div id="content-materi" class="hidden space-y-6 transition-all duration-300">
+                    <div class="space-y-1">
+                        <span class="text-xs font-semibold text-amber-500 tracking-wider">Uraian Materi Pembelajaran</span>
+                        <h2 class="font-serif-playfair text-2xl font-bold text-slate-100">Mengenal Hakikat Puisi</h2>
+                    </div>
+
+                    <!-- Accordion or Sectioned Content -->
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-800/20 border border-slate-800 rounded-xl">
+                            <h3 class="font-semibold text-amber-200 text-sm mb-2 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                1. Struktur Fisik Puisi (Metode Penyampaian)
+                            </h3>
+                            <ul class="text-xs text-slate-300 space-y-2 pl-4 list-disc">
+                                <li><strong class="text-slate-100">Diksi:</strong> Pemilihan kata yang cermat untuk memberi efek magis dan estetis.</li>
+                                <li><strong class="text-slate-100">Citraan (Imaji):</strong> Kata atau susunan kata yang dapat menimbulkan rangsangan indra (penglihatan, pendengaran, rabaan).</li>
+                                <li><strong class="text-slate-100">Majas (Bahasa Figuratif):</strong> Bahasa kiasan untuk menghidupkan suasana atau memberikan kesan imajinatif.</li>
+                                <li><strong class="text-slate-100">Rima & Ritme:</strong> Pengulangan bunyi dan alunan nada untuk harmoni musikalitas puisi.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-slate-800/20 border border-slate-800 rounded-xl">
+                            <h3 class="font-semibold text-indigo-300 text-sm mb-2 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                                2. Struktur Batin Puisi (Makna Teks)
+                            </h3>
+                            <ul class="text-xs text-slate-300 space-y-2 pl-4 list-disc">
+                                <li><strong class="text-slate-100">Tema (Sense):</strong> Gagasan pokok atau dasar utama penyair dalam mencipta.</li>
+                                <li><strong class="text-slate-100">Rasa (Feeling):</strong> Sikap batin penyair terhadap pokok persoalan dalam puisinya.</li>
+                                <li><strong class="text-slate-100">Nada (Tone):</strong> Sikap penyair terhadap pembaca (menggurui, menyindir, intim, dsb).</li>
+                                <li><strong class="text-slate-100">Amanat (Intention):</strong> Pesan moral atau tujuan substantif yang ingin disampaikan kepada penikmat sastra.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-gradient-to-br from-indigo-950/40 to-slate-900 border border-indigo-500/20 rounded-xl">
+                            <h3 class="font-semibold text-purple-300 text-sm mb-2 flex items-center gap-2">
+                                <i data-lucide="heart" class="w-4 h-4 text-purple-400"></i>
+                                Puisi & Diferensiasi Keberagamaan
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Keberagaman agama di Indonesia merupakan keindahan mosaik sosial. Sastra dan puisi menjadi instrumen harmonisasi di mana keragaman disikapi sebagai bentuk anugerah spiritualitas yang agung. Simak visualisasi interaktif rumah ibadah 3D di sisi kanan sebagai refleksi toleransi dan ekspresi rasa cinta kepada Sang Pencipta dalam menciptakan bait-bait puisi bertema ketuhanan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: EVALUASI KUIS (10 MCQ) -->
+                <div id="content-evaluasi" class="hidden space-y-4 transition-all duration-300">
+                    
+                    <!-- Kuis Start Screen -->
+                    <div id="quiz-start" class="text-center py-8 space-y-4">
+                        <div class="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto text-amber-500">
+                            <i data-lucide="trophy" class="w-8 h-8"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-playfair text-xl font-bold">Uji Pemahaman Materi Puisi</h3>
+                            <p class="text-xs text-slate-400">Uji kemampuan kognitif Anda melalui 10 pertanyaan pilihan ganda (Opsi A - E).</p>
+                        </div>
+                        <div class="p-4 bg-slate-800/30 border border-slate-800 rounded-xl text-left max-w-sm mx-auto text-xs space-y-2 text-slate-300">
+                            <p class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Jumlah Soal: 10 Soal Pilihan Ganda</p>
+                            <p class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Opsi Jawaban: 5 Alternatif (A, B, C, D, E)</p>
+                            <p class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Standar Ketuntasan: Minimal Nilai 75</p>
+                        </div>
+                        <button onclick="startQuiz()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 font-bold rounded-xl transition duration-300 inline-flex items-center gap-2 shadow-lg shadow-amber-500/15 text-sm">
+                            Mulai Evaluasi <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Quiz Gameplay Screen -->
+                    <div id="quiz-game" class="hidden space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <span class="text-xs text-slate-400">Pertanyaan <span id="current-question-num" class="text-amber-500 font-bold">1</span> dari 10</span>
+                            <!-- Progress Bar -->
+                            <div class="w-32 bg-slate-800 rounded-full h-2 overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-amber-500 h-full w-[10%] transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan -->
+                        <p id="quiz-question-text" class="text-sm font-semibold text-slate-100 bg-slate-800/20 p-4 border border-slate-800 rounded-xl leading-relaxed">
+                            Loading pertanyaan...
+                        </p>
+
+                        <!-- Pilihan Jawaban -->
+                        <div class="grid gap-2.5" id="quiz-options-container">
+                            <!-- Options dynamically rendered here -->
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="quiz-feedback" class="hidden p-3.5 rounded-xl border flex items-start gap-3 transition-all duration-300">
+                            <div id="quiz-feedback-icon" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0"></div>
+                            <div>
+                                <h5 id="quiz-feedback-title" class="text-xs font-bold">Benar!</h5>
+                                <p id="quiz-feedback-desc" class="text-[11px] mt-0.5 text-slate-300"></p>
+                            </div>
+                        </div>
+
+                        <!-- Next Action Button -->
+                        <div class="flex justify-end mt-4">
+                            <button id="quiz-action-btn" disabled onclick="handleNextQuestion()" class="px-5 py-2.5 bg-slate-800 text-slate-400 font-semibold rounded-xl transition duration-300 text-xs inline-flex items-center gap-2 cursor-not-allowed">
+                                Pilih Jawaban <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Screen -->
+                    <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+                        <div id="result-badge-container" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto border-4">
+                            <i id="result-icon" class="w-10 h-10"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 id="result-status" class="font-serif-playfair text-xl font-bold">Selesai!</h3>
+                            <p class="text-xs text-slate-400">Skor Evaluasi Materi Puisi Anda:</p>
+                        </div>
+                        <div class="text-5xl font-black text-slate-100 tracking-tight" id="result-score">
+                            0<span class="text-xl text-slate-500 font-normal">/100</span>
+                        </div>
+                        
+                        <!-- Rincian Skor -->
+                        <div class="max-w-xs mx-auto bg-slate-800/30 border border-slate-800 rounded-xl p-3 text-xs space-y-1.5 text-slate-300">
+                            <div class="flex justify-between">
+                                <span>Jawaban Benar:</span>
+                                <span id="res-correct" class="font-bold text-emerald-400">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Jawaban Salah:</span>
+                                <span id="res-wrong" class="font-bold text-rose-400">0</span>
+                            </div>
+                            <div class="flex justify-between border-t border-slate-800 pt-1.5 mt-1.5">
+                                <span>Predikat:</span>
+                                <span id="res-predicate" class="font-bold text-amber-400">-</span>
+                            </div>
+                        </div>
+
+                        <button onclick="restartQuiz()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-slate-100 font-semibold rounded-xl transition duration-300 inline-flex items-center gap-2 text-xs">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Coba Lagi
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Kiri -->
+            <footer class="h-12 border-t border-slate-800 px-6 flex items-center justify-between text-[10px] text-slate-500 bg-slate-950/20 shrink-0">
+                <span>© SMAN 5 Surabaya</span>
+                <span>Interaktif Media - Puisi X</span>
+            </footer>
+        </section>
+
+        <!-- ================= BELAHAN KANAN: SIMULASI 3D/AR ================= -->
+        <section class="w-1/2 flex flex-col bg-slate-950 relative overflow-hidden">
+            <!-- Header Panel Kanan -->
+            <div class="h-12 bg-slate-900/60 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 bg-rose-500 rounded-full animate-pulse"></span>
+                    <span class="text-xs font-bold text-slate-300 tracking-wide uppercase">3D / AR Diferensiasi Beragama</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 py-0.5 px-2 rounded-full font-semibold">Assemblr Edu</span>
+                    <button onclick="toggleInfo3D()" class="text-slate-400 hover:text-slate-200 transition">
+                        <i data-lucide="help-circle" class="w-4.5 h-4.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Iframe Assemblr Edu -->
+            <div class="flex-1 w-full h-full relative bg-slate-950 flex items-center justify-center">
+                <!-- Frame Container -->
+                <div class="absolute inset-0 z-0">
+                    <iframe 
+                        src='https://viewer.assemblrworld.com/Embed/-8rya4vxktEUSSYhAEta' 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowFullScreen
+                        class="w-full h-full border-0"
+                    ></iframe>
+                </div>
+
+                <!-- Overlay Panduan Singkat (Bisa Di-dismiss) -->
+                <div id="info-overlay-3d" class="absolute bottom-4 left-4 right-4 bg-slate-900/90 border border-indigo-500/30 backdrop-blur-md p-4 rounded-xl z-10 transition-all duration-300 shadow-xl max-w-md mx-auto">
+                    <div class="flex items-start justify-between">
+                        <div class="flex gap-2.5">
+                            <i data-lucide="eye" class="w-5 h-5 text-indigo-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-100">Simulasi Diferensiasi Beragama 3D/AR</h4>
+                                <p class="text-[10px] text-slate-400 mt-0.5 leading-relaxed">
+                                    Geser layar untuk memutar sudut pandang 3D. Gunakan cubit layar/scroll mouse untuk memperbesar objek. Visualisasi ini merepresentasikan harmoni tempat ibadah di Indonesia sebagai stimulus materi penulisan puisi keberagaman.
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="toggleInfo3D()" class="text-slate-500 hover:text-slate-300 ml-2">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicator Control Overlay -->
+            <div class="absolute top-16 right-4 flex flex-col gap-2 z-10">
+                <div class="bg-slate-900/80 backdrop-blur border border-slate-800 p-2 rounded-lg text-slate-300 text-[10px] font-semibold flex items-center gap-1.5 shadow-lg">
+                    <i data-lucide="mouse-pointer" class="w-3.5 h-3.5 text-amber-500"></i>
+                    Navigasi Drag 3D
+                </div>
+                <div class="bg-slate-900/80 backdrop-blur border border-slate-800 p-2 rounded-lg text-slate-300 text-[10px] font-semibold flex items-center gap-1.5 shadow-lg">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-500"></i>
+                    Support AR Mode
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    // Inisialisasi Lucide Icons
+    lucide.createIcons();
+
+    // Tab Switching Logic
+    function switchTab(tabId) {
+        const tabs = ['tujuan', 'materi', 'evaluasi'];
+        tabs.forEach(t => {
+            const tabBtn = document.getElementById(`tab-${t}`);
+            const tabContent = document.getElementById(`content-${t}`);
+            
+            if (t === tabId) {
+                tabBtn.classList.remove('text-slate-400', 'hover:text-slate-200');
+                tabBtn.classList.add('text-amber-500', 'bg-slate-800/50', 'border', 'border-slate-700/50');
+                tabContent.classList.remove('hidden');
+            } else {
+                tabBtn.classList.add('text-slate-400', 'hover:text-slate-200');
+                tabBtn.classList.remove('text-amber-500', 'bg-slate-800/50', 'border', 'border-slate-700/50');
+                tabContent.classList.add('hidden');
+            }
+        });
+    }
+
+    // Toggle Info 3D Panel
+    function toggleInfo3D() {
+        const overlay = document.getElementById('info-overlay-3d');
+        overlay.classList.toggle('hidden');
+    }
+
+    // 10 MCQ Questions Database
+    const quizData = [
+        {
+            q: "Unsur fisik puisi yang berhubungan erat dengan perangsangan indra pembaca dinamakan...",
+            options: [
+                "A. Diksi",
+                "B. Tipografi",
+                "C. Citraan (Imaji)",
+                "D. Majas",
+                "E. Rima"
+            ],
+            correct: 2,
+            explain: "Citraan (Imaji) adalah kata atau susunan kata yang dapat mengaktifkan indra manusia seperti penglihatan, pendengaran, penciuman, rabaan, maupun taktil."
+        },
+        {
+            q: "Gagasan pokok atau pandangan dasar penyair dalam menciptakan puisinya merupakan unsur batin yang dinamakan...",
+            options: [
+                "A. Amanat",
+                "B. Tema (Sense)",
+                "C. Rasa (Feeling)",
+                "D. Nada (Tone)",
+                "E. Rima"
+            ],
+            correct: 1,
+            explain: "Tema (Sense) adalah pokok pikiran utama atau dasar pijakan bagi penyair dalam melahirkan bait-bait puisi."
+        },
+        {
+            q: "Penggunaan gaya bahasa kiasan untuk menghidupkan suasana puisi dan melahirkan efek estetika dinamis disebut...",
+            options: [
+                "A. Diksi",
+                "B. Rima",
+                "C. Citraan",
+                "D. Majas (Bahasa Figuratif)",
+                "E. Tipografi"
+            ],
+            correct: 3,
+            explain: "Majas (Bahasa Figuratif) adalah gaya bahasa estetis untuk menghidupkan impresi artistik dan memperindah imajinasi pembaca."
+        },
+        {
+            q: "Bagaimanakah sikap batin penyair yang tercermin terhadap persoalan dalam objek karyanya dinamakan...",
+            options: [
+                "A. Rasa (Feeling)",
+                "B. Nada (Tone)",
+                "C. Diksi",
+                "D. Rima",
+                "E. Amanat"
+            ],
+            correct: 0,
+            explain: "Rasa (Feeling) melukiskan reaksi emosional, sikap personal, dan kejiwaan penyair terhadap tema yang sedang diangkat."
+        },
+        {
+            q: "Rima atau persajakan dalam bait puisi merujuk pada aspek...",
+            options: [
+                "A. Pemilihan kosa kata di kamus",
+                "B. Pengulangan bunyi vokal atau konsonan yang teratur",
+                "C. Tata wajah susunan baris puisi",
+                "D. Keindahan bentuk visual karya",
+                "E. Pesan rahasia penyair"
+            ],
+            correct: 1,
+            explain: "Rima/persajakan adalah pengulangan bunyi yang memberikan alur musikalitas indah bagi pembaca ketika dideklamasikan."
+        },
+        {
+            q: "Tujuan akhir, resolusi, atau nilai moral yang ingin disalurkan oleh penyair kepada pembacanya dinamakan...",
+            options: [
+                "A. Tema",
+                "B. Rima",
+                "C. Nada",
+                "D. Rasa",
+                "E. Amanat (Intention)"
+            ],
+            correct: 4,
+            explain: "Amanat merupakan implikasi amanat moral, etika, sosial, atau spiritual yang ingin dititipkan penyair melalui bait puisinya."
+        },
+        {
+            q: "Larik puisi: 'Gemercik air sungai mengalun lembut membasuh sepi.' Larik tersebut dominan menggunakan jenis citraan...",
+            options: [
+                "A. Penciuman",
+                "B. Pendengaran",
+                "C. Perabaan",
+                "D. Penglihatan",
+                "E. Rasa"
+            ],
+            correct: 1,
+            explain: "Gemercik air sungai dan kata mengalun merujuk langsung pada aktivitas stimulasi organ pendengaran pembaca (citraan auditif)."
+        },
+        {
+            q: "Penataan visual baris, bentuk spasi, margin halaman, atau struktur visual penulisan luar puisi dinamakan...",
+            options: [
+                "A. Citraan",
+                "B. Tipografi",
+                "C. Diksi",
+                "D. Bait",
+                "E. Persajakan"
+            ],
+            correct: 1,
+            explain: "Tipografi adalah struktur estetika visual penataan baris atau tatanan luar kertas yang mencirikan identitas ekspresif puisi modern."
+        },
+        {
+            q: "Karya monumental puisi 'Doa' milik Chairil Anwar menyuarakan kedalaman hubungan religiositas spiritualitas manusia dengan Sang Khalik. Hal ini mendemonstrasikan aspek...",
+            options: [
+                "A. Diferensiasi Politik",
+                "B. Struktur Diksi Sosial",
+                "C. Kebatinan dan Religiositas",
+                "D. Konflik Ideologi",
+                "E. Tipografi Materialis"
+            ],
+            correct: 2,
+            explain: "Hubungan vertikal hamba dengan Tuhan dalam puisi merefleksikan dimensi nilai kebatinan, kemanusiaan, serta ketuhanan yang murni."
+        },
+        {
+            q: "Pembacaan puisi dengan kontrol modulasi, artikulasi, ketepatan penekanan cepat lambatnya nada suara disebut...",
+            options: [
+                "A. Gestur tubuh",
+                "B. Mimik muka",
+                "C. Intonasi vokal",
+                "D. Penampilan luar",
+                "E. Koreografi panggung"
+            ],
+            correct: 2,
+            explain: "Intonasi adalah lagu kalimat yang mencakup tinggi rendahnya nada, dinamika, tempo, serta artikulasi bunyi suara pembaca puisi."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedOptionIndex = null;
+    let quizActive = false;
+
+    // Start Quiz
+    function startQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        selectedOptionIndex = null;
+        document.getElementById('quiz-start').classList.add('hidden');
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('quiz-game').classList.remove('hidden');
+        renderQuestion();
+    }
+
+    // Render Question & Options
+    function renderQuestion() {
+        const qData = quizData[currentQuestion];
+        
+        // Progress UI Update
+        document.getElementById('current-question-num').innerText = currentQuestion + 1;
+        const percent = ((currentQuestion + 1) / 10.0) * 100;
+        document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+        // Text Question
+        document.getElementById('quiz-question-text').innerText = qData.q;
+
+        // Reset Feedback
+        const feedbackBox = document.getElementById('quiz-feedback');
+        feedbackBox.classList.add('hidden');
+
+        // Reset Action Button
+        const actionBtn = document.getElementById('quiz-action-btn');
+        actionBtn.innerText = "Pilih Jawaban";
+        actionBtn.disabled = true;
+        actionBtn.classList.remove('bg-amber-500', 'text-slate-950', 'hover:bg-amber-600', 'cursor-pointer');
+        actionBtn.classList.add('bg-slate-800', 'text-slate-400', 'cursor-not-allowed');
+
+        // Render Options
+        const container = document.getElementById('quiz-options-container');
+        container.innerHTML = '';
+        selectedOptionIndex = null;
+
+        qData.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-800/60 hover:border-slate-700 text-xs transition duration-200 flex items-center justify-between group";
+            btn.id = `opt-${idx}`;
+            btn.onclick = () => selectOption(idx);
+
+            btn.innerHTML = `
+                <span class="text-slate-200 group-hover:text-slate-100">${opt}</span>
+                <span class="w-4 h-4 rounded-full border border-slate-700 flex items-center justify-center shrink-0 ml-2 group-hover:border-slate-500" id="indicator-${idx}"></span>
+            `;
+            container.appendChild(btn);
+        });
+    }
+
+    // Select Option
+    function selectOption(index) {
+        if (selectedOptionIndex !== null) return; // Prevent change after submit
+
+        const qData = quizData[currentQuestion];
+        selectedOptionIndex = index;
+
+        // Style the selected button
+        for (let i = 0; i < 5; i++) {
+            const btn = document.getElementById(`opt-${i}`);
+            const ind = document.getElementById(`indicator-${i}`);
+            if (i === index) {
+                btn.classList.add('border-amber-500', 'bg-amber-500/5');
+                ind.classList.add('bg-amber-500', 'border-amber-500');
+            } else {
+                btn.classList.remove('border-amber-500', 'bg-amber-500/5');
+                ind.classList.remove('bg-amber-500', 'border-amber-500');
+            }
+        }
+
+        // Enable Submit button
+        const actionBtn = document.getElementById('quiz-action-btn');
+        actionBtn.disabled = false;
+        actionBtn.innerText = "Kunci Jawaban";
+        actionBtn.classList.remove('bg-slate-800', 'text-slate-400', 'cursor-not-allowed');
+        actionBtn.classList.add('bg-amber-500', 'text-slate-950', 'hover:bg-amber-600', 'cursor-pointer');
+    }
+
+    // Handle next action button
+    function handleNextQuestion() {
+        const qData = quizData[currentQuestion];
+        const feedbackBox = document.getElementById('quiz-feedback');
+        const feedbackIcon = document.getElementById('quiz-feedback-icon');
+        const feedbackTitle = document.getElementById('quiz-feedback-title');
+        const feedbackDesc = document.getElementById('quiz-feedback-desc');
+        const actionBtn = document.getElementById('quiz-action-btn');
+
+        if (actionBtn.innerText === "Kunci Jawaban") {
+            // Lock and evaluate
+            const isCorrect = selectedOptionIndex === qData.correct;
+            if (isCorrect) {
+                score += 10;
+                feedbackBox.className = "p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-emerald-300 flex items-start gap-3 transition-all duration-300";
+                feedbackIcon.className = "w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-emerald-500/20 text-emerald-400";
+                feedbackIcon.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i>`;
+                feedbackTitle.innerText = "Jawaban Benar!";
+            } else {
+                feedbackBox.className = "p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/5 text-rose-300 flex items-start gap-3 transition-all duration-300";
+                feedbackIcon.className = "w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-rose-500/20 text-rose-400";
+                feedbackIcon.innerHTML = `<i data-lucide="x" class="w-3.5 h-3.5"></i>`;
+                feedbackTitle.innerText = "Jawaban Kurang Tepat!";
+            }
+
+            // Highlight Correct and Wrong options
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`opt-${i}`);
+                if (i === qData.correct) {
+                    btn.classList.add('border-emerald-500/70', 'bg-emerald-500/10');
+                } else if (i === selectedOptionIndex) {
+                    btn.classList.add('border-rose-500/70', 'bg-rose-500/10');
+                }
+                btn.onclick = null; // Disable clicking after lock
+            }
+
+            feedbackDesc.innerText = qData.explain;
+            feedbackBox.classList.remove('hidden');
+            lucide.createIcons();
+
+            // Change button state to "Next"
+            actionBtn.innerText = currentQuestion < 9 ? "Lanjut Soal" : "Selesai & Lihat Hasil";
+        } else {
+            // Move to next question or show result
+            if (currentQuestion < 9) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+    }
+
+    // Show quiz final result
+    function showQuizResult() {
+        document.getElementById('quiz-game').classList.add('hidden');
+        document.getElementById('quiz-result').classList.remove('hidden');
+
+        const scoreText = document.getElementById('result-score');
+        const correctCount = score / 10;
+        const wrongCount = 10 - correctCount;
+
+        scoreText.innerHTML = `${score}<span class="text-xl text-slate-500 font-normal">/100</span>`;
+        document.getElementById('res-correct').innerText = correctCount;
+        document.getElementById('res-wrong').innerText = wrongCount;
+
+        const badgeContainer = document.getElementById('result-badge-container');
+        const icon = document.getElementById('result-icon');
+        const status = document.getElementById('result-status');
+        const predicate = document.getElementById('res-predicate');
+
+        if (score >= 75) {
+            badgeContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto border-4 border-emerald-500/30 bg-emerald-500/10 text-emerald-400 animate-bounce";
+            icon.className = "w-10 h-10 text-emerald-400";
+            icon.setAttribute('data-lucide', 'award');
+            status.innerText = "Selamat, Anda Tuntas!";
+            predicate.innerText = "SANGAT BAIK (A)" ;
+            if (score === 100) predicate.innerText = "ISTIMEWA (A+)";
+        } else {
+            badgeContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto border-4 border-rose-500/30 bg-rose-500/10 text-rose-400";
+            icon.className = "w-10 h-10 text-rose-400";
+            icon.setAttribute('data-lucide', 'alert-circle');
+            status.innerText = "Butuh Belajar Lagi!";
+            predicate.innerText = "BELUM TUNTAS (D/E)";
+        }
+
+        lucide.createIcons();
+    }
+
+    // Restart Quiz
+    function restartQuiz() {
+        startQuiz();
+    }
+</script>
+</body>
+</html>
